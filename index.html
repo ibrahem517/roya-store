@@ -1,98 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROYA | متجر الأردن</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080706">
+<title>ROYA | Shop • Travel • Pay • More</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#142d4e;color:white;padding:22px;text-align:center}
-header h1{font-size:34px;margin:0}
-header p{margin:8px}
-nav{background:#fff;padding:15px;text-align:center;box-shadow:0 2px 8px #ddd}
-nav a{margin:12px;color:#142d4e;text-decoration:none;font-weight:bold}
-.hero{background:#e1ebf7;text-align:center;padding:55px 15px}
-.hero h2{font-size:30px;color:#142d4e}
-.hero button,.product button{background:#142d4e;color:white;border:0;padding:12px 22px;border-radius:8px;cursor:pointer}
-.container{padding:25px;max-width:1100px;margin:auto}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.product{background:white;padding:18px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #ddd}
-.product .emoji{font-size:65px}
-.product h3{color:#142d4e}
-.price{font-size:20px;font-weight:bold;color:#16834a}
-footer{text-align:center;background:#142d4e;color:white;padding:25px;margin-top:35px}
+:root{--bg:#080706;--panel:#15120d;--gold:#e8bd62;--gold2:#fff0bd;--muted:#b9ad94;--line:#49391f;--white:#fffaf0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#483217 0,#100d08 38%,#070605 75%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:0 18px}
+header{padding:16px 0 8px;border-bottom:1px solid #382b19;background:#090806d9;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-family:Georgia,serif;font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:4px;color:var(--gold2);text-shadow:0 0 22px #bd873d80}.tag{font-size:12px;color:var(--muted);letter-spacing:2px}.top-actions{display:flex;gap:8px}.ghost,.goldbtn{border:1px solid var(--gold);border-radius:999px;padding:9px 14px;background:#171108;color:var(--gold2)}.goldbtn{background:linear-gradient(135deg,#fff0b7,#d49b3e 55%,#9b6724);color:#160f04;border:0;font-weight:800;box-shadow:0 4px 18px #d49b3e40}
+.hero{text-align:center;padding:42px 0 26px}.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 10px}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);margin:0 0 22px}.search{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--gold);border-radius:40px;background:#100d08;box-shadow:0 0 24px #d49b3e22}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px}.search button{background:transparent;border:0;color:var(--gold);font-size:22px}
+.section{padding:22px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section h2{font-size:22px;margin:0}.section-head a{color:var(--gold);font-size:14px;text-decoration:none}
+.services{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.service,.category,.product,.banner{border:1px solid var(--line);background:linear-gradient(145deg,#20190f,#0d0b08 70%);border-radius:18px;box-shadow:inset 0 1px #ffffff0c,0 8px 24px #0006}.service{padding:17px 8px;text-align:center;color:var(--white);min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.service .ico{font-size:34px;filter:drop-shadow(0 0 9px #e8bd6280)}.service small{color:var(--muted);font-size:13px}.banner{margin-top:20px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;background:radial-gradient(circle at 80% 50%,#6b431b88,transparent 35%),linear-gradient(110deg,#0c0a07,#21170c)}.banner h2{font-size:clamp(22px,4vw,34px);margin:0 0 8px}.banner p{color:var(--muted);margin:0 0 16px}.banner-art{font-size:clamp(64px,12vw,110px);filter:drop-shadow(0 0 22px #e8bd6270)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.category{padding:16px 8px;text-align:center;color:var(--white)}.category .ico{font-size:29px;display:block;margin-bottom:8px}.category span{font-size:13px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.product{padding:16px;text-align:center}.product .pic{font-size:54px;padding:16px;background:#090806;border-radius:14px;margin-bottom:12px}.product h3{margin:4px 0;font-size:16px}.product p{margin:5px 0 12px;color:var(--muted);font-size:13px}.price{color:#9cdb9d;font-weight:800;margin-bottom:12px}.product button{width:100%;border-radius:10px;padding:9px;border:1px solid var(--gold);background:#241a0d;color:var(--gold2)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick .service{min-height:90px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 92px;text-align:center;color:var(--muted);font-size:13px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:12;background:#090806f2;border-top:1px solid var(--gold);display:flex;justify-content:center;gap:0;padding:8px max(8px,calc((100vw - 720px)/2));backdrop-filter:blur(12px)}.nav button{flex:1;max-width:150px;background:transparent;border:0;color:var(--muted);padding:7px 4px;font-size:12px}.nav button b{display:block;font-size:22px;color:var(--gold2);font-weight:500}.nav button.active{color:var(--gold2)}.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#21180c;border:1px solid var(--gold);padding:10px 18px;border-radius:30px;display:none;z-index:20;white-space:nowrap}
+@media(max-width:700px){.wrap{padding:0 12px}.services{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.service{padding:12px 4px;min-height:100px}.service .ico{font-size:27px}.service small{font-size:11px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.banner{padding:18px}.quick{grid-template-columns:repeat(2,1fr)}.top-actions .optional{display:none}}
+@media(min-width:900px){.hero{padding:58px 0 34px}.section{padding:28px 0}}
 </style>
 </head>
 <body>
-<header>
-<h1>ROYA</h1>
-<p>سوق الأردن الإلكتروني</p>
-</header>
-<nav>
-<a href="#">الرئيسية</a>
-<a href="#products">المنتجات</a>
-<a href="#about">من نحن</a>
-<a href="#cart">🛒 السلة (<span id="count">0</span>)</a>
-</nav>
-<section class="hero">
-<h2>أهلاً بك في ROYA</h2>
-<p>كل ما تحتاجه في مكان واحد</p>
-<button onclick="document.getElementById('products').scrollIntoView()">تسوق الآن</button>
-</section>
-<div class="container" id="products">
-<h2>منتجاتنا</h2>
-<div class="products">
-<div class="product">
-<div class="emoji">📱</div>
-<h3>هاتف ذكي</h3>
-<p>هاتف بمواصفات ممتازة</p>
-<div class="price">250 د.أ</div>
-<button onclick="add()">أضف للسلة</button>
+<header><div class="wrap top"><div><div class="brand">ROYA</div><div class="tag">SHOP • TRAVEL • PAY • MORE</div></div><div class="top-actions"><button class="ghost" id="lang">🌐 العربية</button><button class="ghost" onclick="notify('لا توجد إشعارات جديدة')">♧ <span>3</span></button><button class="ghost optional" onclick="notify('مرحباً بك في ROYA')">👤</button></div></div></header>
+<main class="wrap">
+<section class="hero"><h1>كل عالمك في <span>ROYA</span></h1><p>تسوّق، سافر، اطلب وادفع من مكان واحد</p><div class="search"><span>⌕</span><input id="search" placeholder="ابحث عن منتج أو خدمة..." aria-label="بحث"><button onclick="doSearch()">🎙</button></div></section>
+<section class="section"><div class="services">
+<button class="service" onclick="jump('products')"><span class="ico">🛍️</span><b>السوق الإلكتروني</b><small>تسوّق من المتاجر</small></button>
+<button class="service" onclick="notify('خدمة حجوزات الطيران: سيتم ربط مزوّد الحجز لاحقاً')"><span class="ico">✈️</span><b>الطيران والسفر</b><small>رحلاتك حول العالم</small></button>
+<button class="service" onclick="notify('خدمة الفنادق قيد التجهيز')"><span class="ico">🏨</span><b>الفنادق والإقامة</b><small>احجز إقامتك</small></button>
+<button class="service" onclick="notify('خدمة الطعام قيد التجهيز')"><span class="ico">🛵</span><b>الطعام والتوصيل</b><small>اطلب وجبتك</small></button>
+<button class="service" onclick="notify('المحفظة والدفع سيتم ربطهما بمزوّد دفع آمن')"><span class="ico">💳</span><b>الدفع والمحفظة</b><small>خدمات الدفع</small></button>
 </div>
-<div class="product">
-<div class="emoji">💻</div>
-<h3>حاسوب محمول</h3>
-<p>مناسب للعمل والدراسة</p>
-<div class="price">450 د.أ</div>
-<button onclick="add()">أضف للسلة</button>
-</div>
-<div class="product">
-<div class="emoji">🎧</div>
-<h3>سماعات</h3>
-<p>صوت بجودة عالية</p>
-<div class="price">25 د.أ</div>
-<button onclick="add()">أضف للسلة</button>
-</div>
-<div class="product">
-<div class="emoji">⌚</div>
-<h3>ساعة ذكية</h3>
-<p>تصميم عصري وأنيق</p>
-<div class="price">60 د.أ</div>
-<button onclick="add()">أضف للسلة</button>
-</div>
-</div>
-<section id="cart">
-<h2>🛒 سلة التسوق</h2>
-<p>عدد المنتجات: <span id="cartcount">0</span></p>
-</section>
-<section id="about">
-<h2>من نحن</h2>
-<p>ROYA منصة أردنية للتسوق الإلكتروني تجمع البائعين والمشترين في مكان واحد.</p>
-</section>
-</div>
-<footer>© 2026 ROYA - جميع الحقوق محفوظة</footer>
+<div class="banner"><div><h2>اكتشف العالم مع <span style="color:var(--gold)">ROYA</span></h2><p>تجربة واحدة للتسوّق والسفر وأكثر</p><button class="goldbtn" onclick="notify('قريباً: حجوزات السفر')">اكتشف الخدمات ←</button></div><div class="banner-art">🌍 ✈️</div></div></section>
+<section class="section" id="categories"><div class="section-head"><h2>♛ تسوّق حسب الفئة</h2><a href="#products">عرض الكل ←</a></div><div class="categories">
+<button class="category" onclick="filterProducts('الأزياء')"><span class="ico">👗</span><span>الأزياء</span></button><button class="category" onclick="filterProducts('الإلكترونيات')"><span class="ico">📱</span><span>الإلكترونيات</span></button><button class="category" onclick="filterProducts('الكمبيوتر')"><span class="ico">💻</span><span>الكمبيوتر والألعاب</span></button><button class="category" onclick="filterProducts('الجمال')"><span class="ico">🧴</span><span>الجمال والعناية</span></button><button class="category" onclick="filterProducts('المنزل')"><span class="ico">🛋️</span><span>المنزل والمعيشة</span></button><button class="category" onclick="filterProducts('الرياضة')"><span class="ico">⚽</span><span>الرياضة</span></button><button class="category" onclick="filterProducts('الأطفال')"><span class="ico">🧸</span><span>الألعاب والأطفال</span></button><button class="category" onclick="filterProducts('الهدايا')"><span class="ico">🎁</span><span>الهدايا</span></button><button class="category" onclick="filterProducts('الكل')"><span class="ico">🛍️</span><span>كل الفئات</span></button>
+</div></section>
+<section class="section" id="products"><div class="section-head"><h2>منتجات مختارة</h2><a href="#products" onclick="filterProducts('الكل')">عرض الكل ←</a></div><div class="products" id="productGrid">
+<article class="product" data-category="الإلكترونيات"><div class="pic">📱</div><h3>هاتف ذكي</h3><p>هاتف بمواصفات ممتازة</p><div class="price">250 د.أ</div><button onclick="addCart('هاتف ذكي')">أضف إلى السلة</button></article>
+<article class="product" data-category="الكمبيوتر"><div class="pic">💻</div><h3>حاسوب محمول</h3><p>للعمل والدراسة</p><div class="price">450 د.أ</div><button onclick="addCart('حاسوب محمول')">أضف إلى السلة</button></article>
+<article class="product" data-category="الأزياء"><div class="pic">👟</div><h3>حذاء رياضي</h3><p>راحة وأناقة يومية</p><div class="price">35 د.أ</div><button onclick="addCart('حذاء رياضي')">أضف إلى السلة</button></article>
+<article class="product" data-category="المنزل"><div class="pic">🪑</div><h3>كرسي منزلي</h3><p>تصميم عصري ومريح</p><div class="price">60 د.أ</div><button onclick="addCart('كرسي منزلي')">أضف إلى السلة</button></article>
+</div></section>
+<section class="section"><div class="section-head"><h2>⚡ خدمات سريعة</h2><a href="#" onclick="notify('سيتم إضافة المزيد من الخدمات قريباً');return false">عرض الكل ←</a></div><div class="quick"><button class="service" onclick="notify('خدمة النقل قيد التجهيز')"><span class="ico">🚕</span><b>المواصلات</b></button><button class="service" onclick="notify('خدمة توصيل الطعام قيد التجهيز')"><span class="ico">🍽️</span><b>توصيل الطعام</b></button><button class="service" onclick="notify('دفع الفواتير يحتاج ربط مزوّد خدمة')"><span class="ico">🧾</span><b>دفع الفواتير</b></button><button class="service" onclick="notify('خدمة شحن الرصيد قيد التجهيز')"><span class="ico">📲</span><b>شحن الرصيد</b></button></div></section>
+</main>
+<footer>© 2026 ROYA — سوقك وخدماتك في مكان واحد<br>هذا نموذج أولي للواجهة، والخدمات الفعلية تحتاج ربطاً تقنياً ومزوّدين معتمدين.</footer>
+<nav class="nav"><button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>الرئيسية</button><button onclick="jump('categories')"><b>▦</b>الفئات</button><button onclick="notify('أهلاً بك في ROYA')"><b>♛</b>ROYA</button><button onclick="notify('عدد المنتجات في السلة: '+cart)"><b>🛒 <span id="cartCount">0</span></b>السلة</button><button onclick="notify('المزيد من الخدمات قريباً')"><b>•••</b>المزيد</button></nav>
+<div class="toast" id="toast" role="status"></div>
 <script>
-let count=0;
-function add(){
-count++;
-document.getElementById('count').textContent=count;
-document.getElementById('cartcount').textContent=count;
-}
+let cart=0;let toastTimer;
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function addCart(name){cart++;document.getElementById('cartCount').textContent=cart;notify('تمت إضافة '+name+' إلى السلة')}
+function jump(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function filterProducts(cat){document.querySelectorAll('.product').forEach(p=>p.style.display=(cat==='الكل'||p.dataset.category===cat)?'block':'none');jump('products')}
+function doSearch(){const q=document.getElementById('search').value.trim();if(!q){notify('اكتب ما الذي تبحث عنه');return}let found=0;document.querySelectorAll('.product').forEach(p=>{const show=p.textContent.includes(q);p.style.display=show?'block':'none';if(show)found++});jump('products');notify(found?'وجدنا '+found+' نتيجة':'لا توجد نتائج مطابقة حالياً')}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+document.getElementById('lang').addEventListener('click',()=>notify('الواجهة العربية مفعّلة حالياً؛ سنضيف الإنجليزية في المرحلة التالية'));
 </script>
-</body>
-</html>
-
-
-
-الآن اعمل التالي على الكمبيوتر:
+</body></html>

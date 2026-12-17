@@ -58,7 +58,22 @@ function doSearch(){const q=document.getElementById('search').value.trim();if(!q
 document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
 document.getElementById('lang').addEventListener('click',()=>notify('الواجهة العربية مفعّلة حالياً؛ سنضيف الإنجليزية في المرحلة التالية'));
 </script>
+<script type="module">const firebaseConfig = {
+  apiKey: "AIzaSyACFFaQS0PFGTeX1XOsHzXmYhMzE8PD1YI",
+  authDomain: "roya-62551.firebaseapp.com",
+  projectId: "roya-62551",
+  storageBucket: "roya-62551.firebasestorage.app",
+  messagingSenderId: "515391969977",
+  appId: "1:515391969977:web:1a56d3fde9ff21fd329968"
+};</script>import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+console.log("ROYA Firebase connected");
   </body>
 </html>
 <style>

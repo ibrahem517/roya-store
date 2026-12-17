@@ -59,3 +59,37 @@ document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Ent
 document.getElementById('lang').addEventListener('click',()=>notify('الواجهة العربية مفعّلة حالياً؛ سنضيف الإنجليزية في المرحلة التالية'));
 </script>
 </body></html>
+<style>
+.login-open{position:fixed;top:22px;left:18px;z-index:30;background:#e8bd62;color:#160f04;border:0;border-radius:25px;padding:10px 17px;font-weight:bold}
+.login-box{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:18px}
+.login-card{width:100%;max-width:390px;background:#15120d;border:1px solid #e8bd62;border-radius:20px;padding:25px;text-align:center;color:#fff}
+.login-card h2{color:#e8bd62}.login-card input{width:100%;padding:14px;margin:12px 0;background:#090806;color:white;border:1px solid #e8bd62;border-radius:10px;text-align:center}
+.login-card button{padding:12px 18px;border:0;border-radius:12px;background:#e8bd62;color:#160f04;font-weight:bold;margin:5px}
+</style>
+
+<button class="login-open" onclick="document.getElementById('royaLogin').style.display='flex'">👤 تسجيل الدخول</button>
+
+<div class="login-box" id="royaLogin">
+  <div class="login-card">
+    <button onclick="document.getElementById('royaLogin').style.display='none'">✕ إغلاق</button>
+    <h2>مرحباً بك في ROYA</h2>
+    <p>سجّل الدخول باستخدام رقم هاتفك</p>
+    <label for="royaPhone">رقم الهاتف</label>
+    <input id="royaPhone" type="tel" placeholder="+962 7XXXXXXXX" dir="ltr">
+    <button onclick="royaContinue()">متابعة</button>
+    <p id="royaMessage" style="color:#e8bd62;font-size:13px"></p>
+    <small>سيتم تفعيل إرسال رمز SMS الحقيقي بعد ربط خدمة التحقق.</small>
+  </div>
+</div>
+
+<script>
+function royaContinue(){
+ const phone=document.getElementById('royaPhone').value.trim();
+ const message=document.getElementById('royaMessage');
+ if(!/^\+?[0-9]{9,15}$/.test(phone)){
+   message.textContent='يرجى إدخال رقم هاتف صحيح مع رمز الدولة.';
+   return;
+ }
+ message.textContent='تم إدخال الرقم. إرسال رمز SMS غير مفعّل بعد.';
+}
+</script>

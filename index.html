@@ -21,6 +21,8 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 92px;text
 @media(max-width:700px){.wrap{padding:0 12px}.services{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.service{padding:12px 4px;min-height:100px}.service .ico{font-size:27px}.service small{font-size:11px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.banner{padding:18px}.quick{grid-template-columns:repeat(2,1fr)}.top-actions .optional{display:none}}
 @media(min-width:900px){.hero{padding:58px 0 34px}.section{padding:28px 0}}
 </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
 </head>
 <body>
 <header><div class="wrap top"><div><div class="brand">ROYA</div><div class="tag">SHOP • TRAVEL • PAY • MORE</div></div><div class="top-actions"><button class="ghost" id="lang">🌐 العربية</button><button class="ghost" onclick="notify('لا توجد إشعارات جديدة')">♧ <span>3</span></button><button class="ghost optional" onclick="notify('مرحباً بك في ROYA')">👤</button></div></div></header>
@@ -96,8 +98,7 @@ console.log("ROYA Firebase connected");
     <h2>مرحباً بك في ROYA</h2>
     <p>سجّل الدخول باستخدام رقم هاتفك</p>
     <label for="royaPhone">رقم الهاتف</label>
-    <input id="royaPhone" type="tel" placeholder="+962 7XXXXXXXX" dir="ltr">
-    <button onclick="royaContinue()">متابعة</button>
+<input id="royaPhone" type="tel" placeholder="رقم الهاتف مع رمز الدولة مثل +962" dir="ltr" autocomplete="tel">    <button onclick="royaContinue()">متابعة</button>    
     <div id="recaptcha-container"></div>
     <p id="royaMessage" style="color:#e8bd62;font-size:13px"></p>
     <small>سيتم تفعيل إرسال رمز SMS الحقيقي بعد ربط خدمة التحقق.</small>
@@ -105,8 +106,14 @@ console.log("ROYA Firebase connected");
 </div>
 
 <script>
+  const phoneInput = document.getElementById("royaPhone");
+const phonePicker = window.intlTelInput(phoneInput, {
+  initialCountry: "jo",
+  separateDialCode: true,
+  nationalMode: false
+});
 function royaContinue(){
-  const phone = document.getElementById('royaPhone').value.trim();
+  const phone = phonePicker.getNumber();
   const message = document.getElementById('royaMessage');
 
   if(!/^\+?[0-9]{9,15}$/.test(phone)){

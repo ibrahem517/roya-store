@@ -74,6 +74,9 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+window.royaAuth = auth;
+  window.RoyaRecaptchaVerifier = RecaptchaVerifier;
+window.royaSignInWithPhoneNumber = signInWithPhoneNumber;
 console.log("ROYA Firebase connected");
  </script>
 
@@ -101,14 +104,46 @@ console.log("ROYA Firebase connected");
 </div>
 
 <script>
-function royaContinue(){
- const phone=document.getElementById('royaPhone').value.trim();
- const message=document.getElementById('royaMessage');
- if(!/^\+?[0-9]{9,15}$/.test(phone)){
-   message.textContent='يرجى إدخال رقم هاتف صحيح مع رمز الدولة.';
-   return;
- }
- message.textContent='تم إدخال الرقم. إرسال رمز SMS غير مفعّل بعد.';
+async function royaContinue(){
+  const phone = document.getElementById('royaPhone').value.trim();
+  const message = document.getElementById('royaMessage');
+
+  if(!/^\+[0-9]{9,15}$/.test(phone)){
+    message.textContent = 'أدخل رقم الهاتف مع رمز الدولة مثل +9627XXXXXXXX';
+    return;
+  }
+
+  try {
+    message.textContent = 'جاري إرسال رمز التحقق...';
+
+    if(!window.recaptchaVerifier){
+      window.recaptchaVerifier = new window.RoyaRecaptchaVerifier(
+        window.royaAuth,
+        'recaptcha-container',
+        {size:'invisible'}
+      );
+    }
+
+    const result = await window.royasignInWithPhoneNumber(
+      window.royaAuth,
+      phone,
+      window.recaptchaVerifier
+    );
+
+    const code = prompt('أدخل رمز التحقق الذي وصلك برسالة SMS');
+
+    if(!code) return;
+
+    await result.confirm(code);
+    message.textContent = 'تم تسجيل الدخول بنجاح إلى ROYA';
+
+  } catch(error) {
+    message.textContent = 'تعذر تسجيل الدخول: ' + error.message;
+    if(window.recaptchaVerifier){
+      window.recaptchaVerifier.clear();
+      window.recaptchaVerifier = null;
+    }
+  }
 }
 </script>
 </body>

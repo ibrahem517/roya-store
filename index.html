@@ -105,46 +105,18 @@ console.log("ROYA Firebase connected");
 </div>
 
 <script>
-async function royaContinue(){
+function royaContinue(){
   const phone = document.getElementById('royaPhone').value.trim();
   const message = document.getElementById('royaMessage');
 
-  if(!/^\+[0-9]{9,15}$/.test(phone)){
-    message.textContent = 'أدخل رقم الهاتف مع رمز الدولة مثل +9627XXXXXXXX';
+  if(!/^\+?[0-9]{9,15}$/.test(phone)){
+    message.textContent = 'أدخل رقم هاتف صحيح مع رمز الدولة مثل +962';
     return;
   }
 
-  try {
-    message.textContent = 'جاري إرسال رمز التحقق...';
-
-    if(!window.recaptchaVerifier){
-      window.recaptchaVerifier = new window.RoyaRecaptchaVerifier(
-        window.royaAuth,
-        'recaptcha-container',
-        {size:'invisible'}
-      );
-    }
-
-    const result = await window.royaSignInWithPhoneNumber(
-      window.royaAuth,
-      phone,
-      window.recaptchaVerifier
-    );
-
-    const code = prompt('أدخل رمز التحقق الذي وصلك برسالة SMS');
-
-    if(!code) return;
-
-    await result.confirm(code);
-    message.textContent = 'تم تسجيل الدخول بنجاح إلى ROYA';
-
-  } catch(error) {
-    message.textContent = 'تعذر تسجيل الدخول: ' + error.message;
-    if(window.recaptchaVerifier){
-      window.recaptchaVerifier.clear();
-      window.recaptchaVerifier = null;
-    }
-  }
+  message.textContent = 'تم تسجيل الدخول التجريبي بنجاح إلى ROYA 🎉';
+  localStorage.setItem('royaPhone', phone);
+  localStorage.setItem('royaLoggedIn', 'true');
 }
 </script>
 </body>
